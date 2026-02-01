@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aarya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart-bg {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+
+.card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+}
+
+img {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 8px;
+}
+
+p {
+    font-size: 17px;
+    color: #444;
+    line-height: 1.5;
+}
+
+.countdown {
+    font-size: 18px;
+    color: #ff4d6d;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 28px;
+    position: relative;
+    height: 140px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#no {
+    background: #ffd1dc;
+    color: #444;
+    left: 50%;
+    top: 70px;
+    transform: translateX(-50%);
+}
+
+.hidden {
+    display: none;
+}
+
+.love {
+    font-size: 20px;
+    color: #ff4d6d;
+    margin-top: 20px;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart-bg";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="card">
+    <img src="us.jpg" alt="Us ❤️">
+
+    <h1>Hey Aarya 💖</h1>
+
+    <p>
+        Every picture with you,<br>
+        every moment with you,<br>
+        feels like my favourite memory 🌸
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <p><strong>Will you be my Valentine?</strong></p>
+
+    <div class="buttons">
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 🙈</button>
+    </div>
+
+    <div id="message" class="love hidden">
+        💘 Yayyy Aarya 🥰❤️<br><br>
+        <strong>Please be my Valentine forever.</strong><br><br>
+        — Yours, Anurag 💖
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const buttons = document.querySelector(".buttons");
+const music = document.getElementById("bgMusic");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 240 - 120;
+    const y = Math.random() * 120 - 60;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yesBtn.addEventListener("click", () => {
+    buttons.classList.add("hidden");
+    message.classList.remove("hidden");
+    music.play();
+});
+
+/* Countdown */
+const countdown = document.getElementById("countdown");
+const valentine = new Date("February 14, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = valentine - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+    countdown.innerHTML = `💝 ${days} days ${hours} hrs ${mins} mins to Valentine’s Day`;
+}, 1000);
+</script>
+
+</body>
+</html>
